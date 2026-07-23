@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2EA2BF81-9D1B-4BD8-9DA7-D4B0CAFD217C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransferWarehouseAspNet", "src\TransferWarehouseAspNet\TransferWarehouseAspNet.csproj", "{3945209D-DFF5-49B3-93F5-6DDEC12A61AB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CA914ADA-8AE5-4456-828E-8DBE00B06B86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransferWarehouseAspNet.Tests", "tests\TransferWarehouseAspNet.Tests\TransferWarehouseAspNet.Tests.csproj", "{DBC7E463-67E9-49BE-BFEF-7F428E69EF8C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3945209D-DFF5-49B3-93F5-6DDEC12A61AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3945209D-DFF5-49B3-93F5-6DDEC12A61AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3945209D-DFF5-49B3-93F5-6DDEC12A61AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3945209D-DFF5-49B3-93F5-6DDEC12A61AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBC7E463-67E9-49BE-BFEF-7F428E69EF8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBC7E463-67E9-49BE-BFEF-7F428E69EF8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBC7E463-67E9-49BE-BFEF-7F428E69EF8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBC7E463-67E9-49BE-BFEF-7F428E69EF8C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3945209D-DFF5-49B3-93F5-6DDEC12A61AB} = {2EA2BF81-9D1B-4BD8-9DA7-D4B0CAFD217C}
+		{DBC7E463-67E9-49BE-BFEF-7F428E69EF8C} = {CA914ADA-8AE5-4456-828E-8DBE00B06B86}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,27 @@
+@model (List<ProductScanViewModel> Rows, string QtyTitle)
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã SP</th>
+                <th>Tên sản phẩm</th>
+                <th>Người thao tác</th>
+                <th>@Model.QtyTitle</th>
+                <th>Thời gian</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Rows)
+        {
+            <tr>
+                <td><b>@item.Code</b></td>
+                <td>@item.Name</td>
+                <td>@item.User</td>
+                <td><b>@item.Qty</b></td>
+                <td>@item.Time</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
