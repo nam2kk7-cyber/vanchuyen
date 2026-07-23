@@ -1,0 +1,246 @@
+@model TransferPageViewModel
+@{
+    ViewData["Title"] = "Quản lý phiếu vận chuyển kho";
+}
+
+<div class="page">
+    <header class="top-card">
+        <div>
+            <h1>Quản lý phiếu vận chuyển kho</h1>
+            <p>Luồng Kho A → Phương tiện/kho ảo → Kho B</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary">＋ Tạo phiếu mới</button>
+            <button class="btn btn-outline">🔎 Tra cứu phiếu</button>
+        </div>
+    </header>
+
+    <nav class="module-grid">
+        <button class="module-card active" data-target="overview">
+            <span>📋</span><strong>Tổng quan</strong><small>Theo dõi phiếu</small>
+        </button>
+        <button class="module-card" data-target="vehicle">
+            <span>🚚</span><strong>Phương tiện</strong><small>Kho ảo</small>
+        </button>
+        <button class="module-card" data-target="create">
+            <span>🏬</span><strong>Tạo phiếu</strong><small>Kho A → Kho B</small>
+        </button>
+        <button class="module-card" data-target="send">
+            <span>📡</span><strong>Bắn hàng gửi</strong><small>Kho A</small>
+        </button>
+        <button class="module-card" data-target="receive">
+            <span>📦</span><strong>Nhận hàng</strong><small>Kho B</small>
+        </button>
+        <button class="module-card" data-target="approve">
+            <span>✍️</span><strong>Đối chiếu/ký</strong><small>Nhập kho</small>
+        </button>
+    </nav>
+
+    <main class="layout">
+        <section class="main-card">
+            <div class="module-panel active" id="overview">
+                @await Html.PartialAsync("_SectionTitle", ("📋", "Dashboard phiếu vận chuyển", "Theo dõi trạng thái các phiếu đang xử lý"))
+
+                <div class="stat-grid">
+                    <div class="stat-card"><span>Đang gom hàng</span><b>8</b></div>
+                    <div class="stat-card"><span>Đang vận chuyển</span><b>3</b></div>
+                    <div class="stat-card"><span>Có chênh lệch</span><b>2</b></div>
+                    <div class="stat-card"><span>Hoàn tất</span><b>15</b></div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã phiếu</th>
+                                <th>Kho gửi</th>
+                                <th>Kho nhận</th>
+                                <th>Phương tiện</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>VC000123</b></td>
+                                <td>Kho A</td>
+                                <td>Kho B</td>
+                                <td>XEOTO001</td>
+                                <td><span class="badge danger">Có chênh lệch</span></td>
+                            </tr>
+                            <tr>
+                                <td><b>VC000124</b></td>
+                                <td>Kho A</td>
+                                <td>Kho C</td>
+                                <td>GHN001</td>
+                                <td><span class="badge warning">Đang vận chuyển</span></td>
+                            </tr>
+                            <tr>
+                                <td><b>VC000125</b></td>
+                                <td>Kho HN</td>
+                                <td>Kho HP</td>
+                                <td>XEMAY002</td>
+                                <td><span class="badge info">Đang gom hàng</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="module-panel" id="vehicle">
+                @await Html.PartialAsync("_SectionTitle", ("🚚", "Danh mục phương tiện / kho ảo", "Mỗi phương tiện vận chuyển được xem như một kho trung gian"))
+
+                <div class="form-grid">
+                    <input placeholder="Mã phương tiện" />
+                    <input placeholder="Tên phương tiện / đối tác" />
+                    <select>
+                        <option>Ô tô nội bộ</option>
+                        <option>Xe máy nội bộ</option>
+                        <option>Đối tác chuyển phát</option>
+                    </select>
+                    <input placeholder="Người phụ trách" />
+                </div>
+                <button class="btn btn-primary">＋ Lưu phương tiện</button>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã</th>
+                                <th>Tên</th>
+                                <th>Loại</th>
+                                <th>Phụ trách</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Vehicles)
+                        {
+                            <tr>
+                                <td><b>@item.Code</b></td>
+                                <td>@item.Name</td>
+                                <td>@item.Type</td>
+                                <td>@item.Keeper</td>
+                                <td><span class="badge success">@item.Status</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="module-panel" id="create">
+                @await Html.PartialAsync("_SectionTitle", ("🏬", "Tạo phiếu vận chuyển", "Khai báo Kho A, Kho B và phương tiện nhận hàng"))
+
+                <div class="form-grid">
+                    <input value="VC000123" />
+                    <select><option>Kho gửi: Kho A</option></select>
+                    <select><option>Kho nhận: Kho B</option></select>
+                    <select><option>Phương tiện: XEOTO001</option></select>
+                    <input class="col-span-2" placeholder="Ghi chú" />
+                </div>
+
+                <div class="action-row">
+                    <button class="btn btn-primary">Lưu phiếu</button>
+                    <button class="btn btn-outline">Lưu & chuyển sang bắn hàng</button>
+                </div>
+            </div>
+
+            <div class="module-panel" id="send">
+                @await Html.PartialAsync("_SectionTitle", ("📡", "Bắn hàng gửi - Kho A", "Nhiều người cùng bắn hàng, cộng dồn theo từng người"))
+
+                @await Html.PartialAsync("_ScanBox", ("Quét mã sản phẩm / barcode", "Số lượng", "📡 Bắn vào phiếu"))
+
+                @await Html.PartialAsync("_ProductTable", (Model.SendProducts, "SL gửi"))
+
+                <div class="right-actions">
+                    <button class="btn btn-dark">🔒 Khóa phiếu & ký xe lăn bánh</button>
+                </div>
+            </div>
+
+            <div class="module-panel" id="receive">
+                @await Html.PartialAsync("_SectionTitle", ("📦", "Nhận hàng - Kho B", "Nhiều người cùng nhận, hệ thống lưu log từng lần nhận"))
+
+                @await Html.PartialAsync("_ScanBox", ("Quét mã sản phẩm nhận", "Số lượng nhận", "📦 Nhận hàng"))
+
+                @await Html.PartialAsync("_ProductTable", (Model.ReceiveProducts, "SL nhận"))
+            </div>
+
+            <div class="module-panel" id="approve">
+                @await Html.PartialAsync("_SectionTitle", ("✍️", "Đối chiếu gửi / nhận và ký nhập kho", "Cảnh báo lệch trước khi nhập hàng vào Kho B"))
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>SL gửi</th>
+                                <th>SL nhận</th>
+                                <th>Chênh lệch</th>
+                                <th>Cảnh báo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.CompareRows)
+                        {
+                            var diffClass = item.Diff == 0 ? "text-success" : "text-danger";
+                            var badgeClass = item.Diff == 0 ? "success" : "danger";
+                            <tr>
+                                <td><b>@item.Code</b></td>
+                                <td>@item.Name</td>
+                                <td>@item.SendQty</td>
+                                <td>@item.ReceiveQty</td>
+                                <td class="@diffClass"><b>@item.Diff</b></td>
+                                <td><span class="badge @badgeClass">@item.Warning</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="right-actions">
+                    <button class="btn btn-outline">Tạo biên bản chênh lệch</button>
+                    <button class="btn btn-primary">✅ Ký duyệt & nhập kho</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="side">
+            <div class="side-card">
+                <div class="side-title">
+                    <h3>Phiếu hiện tại</h3>
+                    <span class="badge danger">@Model.CurrentTicket.Status</span>
+                </div>
+                <dl class="info-list">
+                    <div><dt>Mã phiếu</dt><dd>@Model.CurrentTicket.Code</dd></div>
+                    <div><dt>Kho gửi</dt><dd>@Model.CurrentTicket.FromWarehouse</dd></div>
+                    <div><dt>Kho nhận</dt><dd>@Model.CurrentTicket.ToWarehouse</dd></div>
+                    <div><dt>Phương tiện</dt><dd>@Model.CurrentTicket.VehicleCode</dd></div>
+                    <div><dt>Tổng gửi</dt><dd>@Model.CurrentTicket.TotalSend</dd></div>
+                    <div><dt>Tổng nhận</dt><dd>@Model.CurrentTicket.TotalReceive</dd></div>
+                </dl>
+            </div>
+
+            <div class="side-card">
+                <h3>👥 Người thao tác</h3>
+                <div class="operator-grid">
+                    <div><span>Bên gửi</span><b>3 người</b></div>
+                    <div><span>Bên nhận</span><b>2 người</b></div>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <h3>🕘 Log thao tác</h3>
+                <div class="log-list">
+                    @foreach (var log in Model.Logs)
+                    {
+                        <div class="log-item">
+                            <div><b>@log.User</b><span>@log.Time</span></div>
+                            <p>@log.Action</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </aside>
+    </main>
+</div>
