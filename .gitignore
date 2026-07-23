@@ -1,0 +1,13 @@
+## .NET build output
+bin/
+obj/
+
+## Test results / coverage
+TestResults/
+[Cc]overage*/
+*.coverage
+*.cobertura.xml
+
+## User-specific / IDE
+.vs/
+*.user
